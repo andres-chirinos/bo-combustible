@@ -1,90 +1,90 @@
 ---
 type: Dataset
-title: "Saldos y Catálogo de Estaciones (Portal Abastecimiento ANH)"
-description: "Capturas horarias de saldos continuos en litros, estado cualitativo, ventas activas y catálogo georreferenciado de estaciones de servicio extraídos del portal de Abastecimiento de la ANH."
-resource: "https://github.com/sociedatos/bo-combustible"
+title: Saldos y Catálogo de Estaciones (Portal Abastecimiento ANH)
+description: Capturas horarias de saldos continuos en litros, estado cualitativo, ventas activas y catálogo georreferenciado de estaciones de servicio extraídos del portal de Abastecimiento de la ANH.
+resource: https://github.com/sociedatos/bo-combustible
 tags:
-  - combustibles
-  - anh
-  - abastecimiento
-  - estaciones
-  - bolivia
-  - "TLP:CLEAR"
+- combustibles
+- anh
+- abastecimiento
+- estaciones
+- bolivia
+- TLP:CLEAR
 status: stable
 generated:
-  by: "bo-combustible-etl/0.3"
-  at: "2026-12-13T04:30:00Z"
+  by: bo-combustible-etl/0.3
+  at: '2026-12-13T19:59:03Z'
 sources:
-  - id: anh-portal
-    resource: "https://abastecimiento.prod.anh.gob.bo"
-    title: "Portal de Abastecimiento de Combustibles — Agencia Nacional de Hidrocarburos (ANH)"
-  - id: contrato-dp
-    resource: /datasets/datapackage.yaml
-    title: "Data Package Frictionless v2.0 de bo-combustible"
+- id: anh-portal
+  resource: https://abastecimiento.prod.anh.gob.bo
+  title: Portal de Abastecimiento de Combustibles — Agencia Nacional de Hidrocarburos (ANH)
+- id: contrato-dp
+  resource: /datasets/datapackage.yaml
+  title: Data Package Frictionless v2.0 de bo-combustible
 x-odkn:
   labels:
     pref_label:
-      es: "Saldos y Catálogo de Estaciones (Portal Abastecimiento ANH)"
-      en: "Fuel Balances and Station Directory (ANH Supply Portal)"
+      es: Saldos y Catálogo de Estaciones (Portal Abastecimiento ANH)
+      en: Fuel Balances and Station Directory (ANH Supply Portal)
     alt_label:
       es:
-        - "Saldos continuos ANH Abastecimiento"
-        - "Directorio de estaciones de servicio ANH"
+      - Saldos continuos ANH Abastecimiento
+      - Directorio de estaciones de servicio ANH
       en:
-        - "ANH Continuous Fuel Stock Snapshots"
+      - ANH Continuous Fuel Stock Snapshots
   coverage:
     temporal:
-      start: "2026-10-01"
-      end: "2026-12-12"
+      start: '2026-10-01'
+      end: '2026-12-13'
       accrual_periodicity: PT1H
     spatial_bbox:
-      - -69.1235
-      - -22.7395
-      - -57.7126
-      - -10.8149
+    - -69.1235
+    - -22.7395
+    - -57.7126
+    - -10.8149
   metadata:
-    - path: /datasets/datapackage.yaml
-      sha256: "19f398a004baa92d2b69c91ba87c351f1fe8495889961d037c6094499c49edf0"
-      standard: datapackage/2.0
-      format: yaml
-      license: CC-BY-4.0
+  - path: /datasets/datapackage.yaml
+    sha256: 19f398a004baa92d2b69c91ba87c351f1fe8495889961d037c6094499c49edf0
+    standard: datapackage/2.0
+    format: yaml
+    license: CC-BY-4.0
   contracts:
-    - path: /datasets/saldos_abastecimiento.schema.json
-      sha256: "ef16de4447174753637f844400a75def6b6ccc92ba22731281fa0d6a1d6cd1d8"
-      standard: tableschema/2.0
-      format: json
-      title: "Table Schema v2.0 de saldos_abastecimiento (17 columnas)"
-    - path: /datasets/estaciones.schema.json
-      sha256: "ed74c949c5db3772717871578b2661d37212be29f2e67193e0a1a98ed040aac3"
-      standard: tableschema/2.0
-      format: json
-      title: "Table Schema v2.0 de estaciones / stations.csv (7 columnas)"
+  - path: /datasets/saldos_abastecimiento.schema.json
+    sha256: ef16de4447174753637f844400a75def6b6ccc92ba22731281fa0d6a1d6cd1d8
+    standard: tableschema/2.0
+    format: json
+    title: Table Schema v2.0 de saldos_abastecimiento (17 columnas)
+  - path: /datasets/estaciones.schema.json
+    sha256: ed74c949c5db3772717871578b2661d37212be29f2e67193e0a1a98ed040aac3
+    standard: tableschema/2.0
+    format: json
+    title: Table Schema v2.0 de estaciones / stations.csv (7 columnas)
   distributions:
-    - ref: "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_abastecimiento/202649.csv"
-      sha256: "90d68b02feaea4a485850ea997a08dca3afb46ed44a30ba9901cf3eb46772bff"
-      byte_size: 2598738
-      media_type: text/csv
-      format: csv
-      title: "Última partición semanal de saldos ANH Abastecimiento (CSV)"
-    - ref: "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/stations.csv"
-      sha256: "fd27e936b2f0f32097435f51a427ec6dd224c317c9f50fcd182ef79c4416d991"
-      byte_size: 76575
-      media_type: text/csv
-      format: csv
-      title: "Catálogo maestro georreferenciado de estaciones de servicio (CSV)"
+  - ref: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_abastecimiento/202649.csv
+    sha256: 7475fdbfbef3f74c1f1c91f0f3ba2d618931d18e4b3e8c2093a69fb9b93ea66b
+    byte_size: 2858583
+    media_type: text/csv
+    format: csv
+    title: Última partición semanal de saldos ANH Abastecimiento (CSV)
+  - ref: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/stations.csv
+    sha256: fd27e936b2f0f32097435f51a427ec6dd224c317c9f50fcd182ef79c4416d991
+    byte_size: 76575
+    media_type: text/csv
+    format: csv
+    title: Catálogo maestro georreferenciado de estaciones de servicio (CSV)
   lineage:
-    - relation: prov:wasDerivedFrom
-      ref: "https://abastecimiento.prod.anh.gob.bo/api/estaciones"
-      repository: "https://github.com/sociedatos/bo-combustible"
-      engine: python-pandas
-      job: anh-abastecimiento
+  - relation: prov:wasDerivedFrom
+    ref: https://abastecimiento.prod.anh.gob.bo/api/estaciones
+    repository: https://github.com/sociedatos/bo-combustible
+    engine: python-pandas
+    job: anh-abastecimiento
   relations:
-    - predicate: dct:spatial
-      ref: wd:Q750
-    - predicate: skos:related
-      path: /concepts/estacion_de_servicio.md
-    - predicate: skos:related
-      path: /rules/particionado_semanal_y_fechas.md
+  - predicate: dct:spatial
+    ref: wd:Q750
+  - predicate: skos:related
+    path: /concepts/estacion_de_servicio.md
+  - predicate: skos:related
+    path: /rules/particionado_semanal_y_fechas.md
 ---
 
 # Saldos y Catálogo de Estaciones (Portal Abastecimiento ANH)

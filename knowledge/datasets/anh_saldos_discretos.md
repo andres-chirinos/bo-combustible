@@ -1,77 +1,77 @@
 ---
 type: Dataset
-title: "Saldos Cualitativos Discretos (API Móvil v2 ANH)"
-description: "Serie semanal de capturas horarias con niveles cualitativos de combustible (bajo, medio, alto), actividad de ventas y despachos en curso obtenida desde la API móvil v2 de la ANH."
-resource: "https://github.com/sociedatos/bo-combustible"
+title: Saldos Cualitativos Discretos (API Móvil v2 ANH)
+description: Serie semanal de capturas horarias con niveles cualitativos de combustible (bajo, medio, alto), actividad de ventas y despachos en curso obtenida desde la API móvil v2 de la ANH.
+resource: https://github.com/sociedatos/bo-combustible
 tags:
-  - combustibles
-  - anh
-  - saldos-discretos
-  - bolivia
-  - "TLP:CLEAR"
+- combustibles
+- anh
+- saldos-discretos
+- bolivia
+- TLP:CLEAR
 status: stable
 generated:
-  by: "bo-combustible-etl/0.3"
-  at: "2026-12-13T04:30:00Z"
+  by: bo-combustible-etl/0.3
+  at: '2026-12-13T19:59:03Z'
 sources:
-  - id: anh-mobile-v2
-    resource: "https://vsr11vpr08m22gb.anh.gob.bo:9443/WSMobile/v2/estaciones/9ADE86E5A083423EBE50C051F4DB9778"
-    title: "API Móvil v2 de Estaciones — Agencia Nacional de Hidrocarburos (ANH)"
-  - id: contrato-dp
-    resource: /datasets/datapackage.yaml
-    title: "Data Package Frictionless v2.0 de bo-combustible"
+- id: anh-mobile-v2
+  resource: https://vsr11vpr08m22gb.anh.gob.bo:9443/WSMobile/v2/estaciones/9ADE86E5A083423EBE50C051F4DB9778
+  title: API Móvil v2 de Estaciones — Agencia Nacional de Hidrocarburos (ANH)
+- id: contrato-dp
+  resource: /datasets/datapackage.yaml
+  title: Data Package Frictionless v2.0 de bo-combustible
 x-odkn:
   labels:
     pref_label:
-      es: "Saldos Cualitativos Discretos (API Móvil v2 ANH)"
-      en: "Qualitative Discrete Fuel Stock States (ANH Mobile API v2)"
+      es: Saldos Cualitativos Discretos (API Móvil v2 ANH)
+      en: Qualitative Discrete Fuel Stock States (ANH Mobile API v2)
     alt_label:
       es:
-        - "Saldos discretos ANH v2"
+      - Saldos discretos ANH v2
       en:
-        - "ANH Discrete Stock Series"
+      - ANH Discrete Stock Series
   coverage:
     temporal:
-      start: "2026-08-20"
-      end: "2026-12-12"
+      start: '2026-08-20'
+      end: '2026-12-13'
       accrual_periodicity: PT1H
     spatial_bbox:
-      - -69.1235
-      - -22.7395
-      - -57.7126
-      - -10.8149
+    - -69.1235
+    - -22.7395
+    - -57.7126
+    - -10.8149
   metadata:
-    - path: /datasets/datapackage.yaml
-      sha256: "19f398a004baa92d2b69c91ba87c351f1fe8495889961d037c6094499c49edf0"
-      standard: datapackage/2.0
-      format: yaml
-      license: CC-BY-4.0
+  - path: /datasets/datapackage.yaml
+    sha256: 19f398a004baa92d2b69c91ba87c351f1fe8495889961d037c6094499c49edf0
+    standard: datapackage/2.0
+    format: yaml
+    license: CC-BY-4.0
   contracts:
-    - path: /datasets/saldos_discretos.schema.json
-      sha256: "dd47e3b63676cf741ed167f3b27bdd8fe8a2d6726c4c1da306a3419fe419b7bd"
-      standard: tableschema/2.0
-      format: json
-      title: "Table Schema v2.0 de saldos_discretos (9 columnas)"
+  - path: /datasets/saldos_discretos.schema.json
+    sha256: dd47e3b63676cf741ed167f3b27bdd8fe8a2d6726c4c1da306a3419fe419b7bd
+    standard: tableschema/2.0
+    format: json
+    title: Table Schema v2.0 de saldos_discretos (9 columnas)
   distributions:
-    - ref: "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_discrete/202649.csv"
-      sha256: "3e89507922237bf7bd93e2e7d00fb2e87824266c47663ea9e68702bddd71f408"
-      byte_size: 1069166
-      media_type: text/csv
-      format: csv
-      title: "Última partición semanal de saldos discretos ANH v2 (CSV)"
+  - ref: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_discrete/202649.csv
+    sha256: ab61cb9168280e144eee8e63c70ea472a8be9be8459667498206158314c34366
+    byte_size: 1176068
+    media_type: text/csv
+    format: csv
+    title: Última partición semanal de saldos discretos ANH v2 (CSV)
   lineage:
-    - relation: prov:wasDerivedFrom
-      ref: "https://vsr11vpr08m22gb.anh.gob.bo:9443/WSMobile/v2/estaciones/9ADE86E5A083423EBE50C051F4DB9778"
-      repository: "https://github.com/sociedatos/bo-combustible"
-      engine: python-pandas
-      job: anh-discrete
+  - relation: prov:wasDerivedFrom
+    ref: https://vsr11vpr08m22gb.anh.gob.bo:9443/WSMobile/v2/estaciones/9ADE86E5A083423EBE50C051F4DB9778
+    repository: https://github.com/sociedatos/bo-combustible
+    engine: python-pandas
+    job: anh-discrete
   relations:
-    - predicate: dct:spatial
-      ref: wd:Q750
-    - predicate: skos:related
-      path: /datasets/anh_abastecimiento.md
-    - predicate: skos:related
-      path: /rules/particionado_semanal_y_fechas.md
+  - predicate: dct:spatial
+    ref: wd:Q750
+  - predicate: skos:related
+    path: /datasets/anh_abastecimiento.md
+  - predicate: skos:related
+    path: /rules/particionado_semanal_y_fechas.md
 ---
 
 # Saldos Cualitativos Discretos (API Móvil v2 ANH)
