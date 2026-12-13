@@ -1,0 +1,29 @@
+profile: data-package
+name: bo-combustible-classifications
+title: Clasificaciones Controladas de Monitoreo de Combustibles (ANH / YPFB)
+license: CC-BY-4.0
+resources:
+  - name: departamentos
+    path: departamentos.csv
+    format: csv
+    mediatype: text/csv
+    encoding: utf-8
+    schema: classification.schema.json
+  - name: productos_anh
+    path: productos_anh.csv
+    format: csv
+    mediatype: text/csv
+    encoding: utf-8
+    schema: classification.schema.json
+  - name: estados_saldo
+    path: estados_saldo.csv
+    format: csv
+    mediatype: text/csv
+    encoding: utf-8
+    schema: classification.schema.json
+  - name: distritos_ypfb
+    path: distritos_ypfb.csv
+    format: csv
+    mediatype: text/csv
+    encoding: utf-8
+    schema: distritos_ypfb.schema.json

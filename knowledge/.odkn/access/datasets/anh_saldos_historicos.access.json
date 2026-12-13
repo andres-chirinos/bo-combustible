@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "datasets/anh_saldos_historicos",
+  "resources": [
+    {
+      "id": "saldos-historicos-latest-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data/202631.csv",
+      "contract_ref": "datasets/saldos_historicos.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 6194148
+    }
+  ]
+}

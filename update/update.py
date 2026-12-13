@@ -77,13 +77,24 @@ def fetch_stations(session, department_id, product_id):
 
 def download_snapshot(now=None):
     frames = []
+    failed_slices = []
 
     with requests.Session() as session:
         session.headers.update(HEADERS)
 
         for department_id in DEPARTMENT_IDS:
             for product_id in PRODUCTS:
-                rows = fetch_stations(session, department_id, product_id)
+                try:
+                    rows = fetch_stations(session, department_id, product_id)
+                except RuntimeError as error:
+                    failed_slices.append((department_id, product_id))
+                    print(
+                        '[!] warning: skipping department {} product {}: {}'.format(
+                            department_id, product_id, error
+                        )
+                    )
+                    continue
+
                 if not rows:
                     continue
 
@@ -93,6 +104,13 @@ def download_snapshot(now=None):
 
     if not frames:
         raise RuntimeError('The API returned no station data')
+
+    if failed_slices:
+        print(
+            '[!] warning: {} slice(s) failed; continuing with {} succeeded slice(s)'.format(
+                len(failed_slices), len(frames)
+            )
+        )
 
     snapshot = pd.concat(frames, ignore_index=True)
     snapshot = snapshot.rename(columns={

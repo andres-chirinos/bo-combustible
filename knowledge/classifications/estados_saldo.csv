@@ -1,0 +1,4 @@
+code,label,parent_code,valid_from,valid_to,notes
+bajo,Bajo,,2026-08-20,,Nivel cualitativo bajo o agotado de combustible reportado por la ANH
+medio,Medio,,2026-08-20,,Nivel cualitativo intermedio de combustible reportado por la ANH
+alto,Alto,,2026-08-20,,Nivel cualitativo alto de disponibilidad de combustible reportado por la ANH

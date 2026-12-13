@@ -228,7 +228,6 @@ def update_ypfb_store(df_desp, df_prog, df_res, now, data_dir=DATA_DIR):
         'programacion',
         dedupe_keys=[
             'fecha_datos',
-            'fecha_programacion',
             'distrito_id',
             'cliente',
             'producto',

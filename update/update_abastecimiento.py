@@ -145,13 +145,24 @@ def format_snapshot(rows, now=None):
 
 def download_snapshot(now=None):
     rows = []
+    failed_slices = []
 
     with requests.Session() as session:
         session.headers.update(HEADERS)
 
         for department_id in DEPARTMENT_IDS:
             for product_id in PRODUCTS:
-                dept_rows = fetch_stations(session, department_id, product_id)
+                try:
+                    dept_rows = fetch_stations(session, department_id, product_id)
+                except RuntimeError as error:
+                    failed_slices.append((department_id, product_id))
+                    print(
+                        '[!] warning: skipping department {} product {}: {}'.format(
+                            department_id, product_id, error
+                        )
+                    )
+                    continue
+
                 if not dept_rows:
                     continue
 
@@ -159,6 +170,16 @@ def download_snapshot(now=None):
                     item = dict(row)
                     item['producto_id'] = product_id
                     rows.append(item)
+
+    if not rows:
+        raise RuntimeError('The API returned no station data')
+
+    if failed_slices:
+        print(
+            '[!] warning: {} slice(s) failed; continuing with {} collected rows'.format(
+                len(failed_slices), len(rows)
+            )
+        )
 
     return format_snapshot(rows, now=now)
 
