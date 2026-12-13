@@ -1,0 +1,98 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "fecha_captura",
+      "type": "datetime",
+      "description": "Marca temporal de captura del snapshot desde consulta.ypfb.gob.bo (America/La_Paz, UTC-4)",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fecha_datos",
+      "type": "date",
+      "description": "Fecha operativa de la programación diaria publicada por YPFB (YYYY-MM-DD)",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "distrito_id",
+      "type": "integer",
+      "description": "Identificador numérico del distrito comercial YPFB",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "distrito_codigo",
+      "type": "string",
+      "description": "Sigla alfabética del distrito comercial YPFB",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "distrito_nombre",
+      "type": "string",
+      "description": "Nombre descriptivo del distrito comercial YPFB",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "producto_general",
+      "type": "string",
+      "description": "Familia general del combustible programado",
+      "constraints": {
+        "required": true,
+        "enum": ["Diesel", "Gasolina"]
+      }
+    },
+    {
+      "name": "producto",
+      "type": "string",
+      "description": "Denominación comercial exacta del producto nominado"
+    },
+    {
+      "name": "familia",
+      "type": "string",
+      "description": "Familia técnica del combustible programado"
+    },
+    {
+      "name": "familia_codigo",
+      "type": "string",
+      "description": "Código estandarizado de la familia técnica del combustible"
+    },
+    {
+      "name": "cliente",
+      "type": "string",
+      "description": "Nombre de la estación de servicio o cliente nominado"
+    },
+    {
+      "name": "volumen_programado",
+      "type": "number",
+      "description": "Volumen nominado y programado para entrega expresado en litros",
+      "constraints": {
+        "required": true,
+        "minimum": 0
+      }
+    },
+    {
+      "name": "canal",
+      "type": "string",
+      "description": "Canal de distribución comercial (p. ej. VENTAS, TRANSFERENCIAS)"
+    },
+    {
+      "name": "grupo",
+      "type": "string",
+      "description": "Subregión o grupo operativo dentro del distrito comercial (nullable)"
+    },
+    {
+      "name": "atendida",
+      "type": "boolean",
+      "description": "Bandera de cumplimiento que indica si la nominación fue atendida"
+    }
+  ]
+}

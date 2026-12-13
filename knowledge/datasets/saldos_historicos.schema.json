@@ -1,0 +1,49 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "fecha_actualizacion",
+      "type": "datetime",
+      "description": "Marca temporal de captura del snapshot en hora local de Bolivia (America/La_Paz, UTC-4)",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "id_eess",
+      "type": "integer",
+      "description": "Identificador único de la estación de servicio (EESS) en el sistema de la ANH",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "id_producto_bsa",
+      "type": "integer",
+      "description": "Código numérico heredado del producto en el sistema B-SISA/BSA de la API móvil v1 de la ANH (p. ej. 2, 3, 4, 7, 8, 10)",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fecha_ultima_venta",
+      "type": "datetime",
+      "description": "Marca temporal de la última venta registrada en surtidor; columna opcional incorporada únicamente en las semanas 202625 a 202631 (ausente en 202511 a 202624)"
+    },
+    {
+      "name": "saldo_octano",
+      "type": "number",
+      "description": "Volumen en litros reportado por telemedición / sistema Octano (puede contener valores negativos o anomalías de calibración)"
+    },
+    {
+      "name": "saldo_bsa",
+      "type": "number",
+      "description": "Volumen en litros registrado según el sistema B-SISA/BSA"
+    },
+    {
+      "name": "saldo_planta",
+      "type": "number",
+      "description": "Volumen en litros reportado en planta o asignado en el sistema v1 de la ANH"
+    }
+  ]
+}

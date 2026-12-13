@@ -1,0 +1,5 @@
+code,label,parent_code,valid_from,valid_to,notes
+0,Gasolina Especial,,2026-08-20,,Código de producto ANH para Gasolina Especial en API móvil v2 y portal de abastecimiento
+1,Diésel Oil,,2026-08-20,,Código de producto ANH para Diésel Oil en API móvil v2 y portal de abastecimiento
+2,Gasolina Premium,,2026-08-20,,Código de producto ANH para Gasolina Premium (o Especial+) en API móvil v2 y portal de abastecimiento
+3,Diésel ULS,,2026-08-20,,Código de producto ANH para Diésel ULS (Ultra Low Sulfur) en API móvil v2 y portal de abastecimiento

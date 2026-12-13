@@ -1,51 +1,226 @@
-name: Update anh saldos
+name: Update fuel data (ANH & YPFB)
+
 on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+    inputs:
+      flows:
+        description: "Flujos a ejecutar ('all' o subconjunto separado por comas: anh-discrete,anh-abastecimiento,ypfb)"
+        required: false
+        default: 'all'
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: update-anh-saldos
+  cancel-in-progress: false
 
 jobs:
-  update:
-    name: update data
+  extract:
+    name: Extract ${{ matrix.flow }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - flow: anh-discrete
+            command: python update/update.py
+          - flow: anh-abastecimiento
+            command: python update/update_abastecimiento.py --update-stations
+          - flow: ypfb
+            command: python update/update_ypfb.py
     steps:
-      - name: checkout
-        uses: actions/checkout@main
+      - name: Check if flow is selected
+        id: filter
+        env:
+          INPUT_FLOWS: ${{ github.event.inputs.flows || 'all' }}
+          CURRENT_FLOW: ${{ matrix.flow }}
+        run: |
+          NORMALIZED=$(echo "$INPUT_FLOWS" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
+          if [ -z "$NORMALIZED" ] || [ "$NORMALIZED" = "all" ] || echo ",$NORMALIZED," | grep -Fq ",$CURRENT_FLOW,"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.filter.outputs.run == 'true'
+        uses: actions/checkout@v4
         with:
-          ref: main
-          fetch-depth: 0
-          lfs: true
-      - name: setup python
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Python 3.13
+        if: steps.filter.outputs.run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-          cache: "pip"
+          cache: 'pip'
           cache-dependency-path: update/requirements.txt
-      - name: install python and dependencies
+
+      - name: Install dependencies
+        if: steps.filter.outputs.run == 'true'
+        run: pip install -r update/requirements.txt
+
+      - name: Run ${{ matrix.flow }} extractor
+        if: steps.filter.outputs.run == 'true'
+        run: ${{ matrix.command }}
+
+      - name: Collect modified files for ${{ matrix.flow }}
+        if: steps.filter.outputs.run == 'true'
         run: |
-          python -m pip install --upgrade pip
-          pip install -r update/requirements.txt
-      - name: run update script
-        id: run_update_script
+          set -euo pipefail
+          STAGE_DIR=".artifacts/${{ matrix.flow }}"
+          mkdir -p "$STAGE_DIR"
+          while IFS= read -r -d '' entry; do
+            status="${entry:0:2}"
+            relpath="${entry:3}"
+            if [[ "$status" != *"D"* ]] && [ -f "$relpath" ]; then
+              mkdir -p "$STAGE_DIR/$(dirname "$relpath")"
+              cp -p "$relpath" "$STAGE_DIR/$relpath"
+            fi
+          done < <(git status --porcelain -z -uall)
+
+      - name: Upload ${{ matrix.flow }} artifact
+        if: steps.filter.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: flow-${{ matrix.flow }}
+          path: .artifacts/${{ matrix.flow }}
+          if-no-files-found: warn
+          retention-days: 1
+
+  publish:
+    name: Sync ODKN & publish updates
+    needs: extract
+    if: always()
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          token: ${{ secrets.GH_TOKEN || github.token }}
+
+      - name: Download flow artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: flow-*
+          merge-multiple: true
+          path: .artifacts-in
+
+      - name: Apply downloaded data files
         run: |
-          python update/update.py
-          python update/update_abastecimiento.py --update-stations
-          python update/update_ypfb.py
-      - name: git status
-        id: git-status
-        run: |
-          git config --global user.email "mauriforonda+socialdatos@gmail.com"
-          git config --global user.name "sociedatosbot"
-          echo ::set-output name=result::$(git status | tr -d "\n" | grep -c "nothing to commit")
-      - name: commit
-        if: steps.git-status.outputs.result == 0
+          set -euo pipefail
+          if [ -d .artifacts-in ] && [ -n "$(ls -A .artifacts-in 2>/dev/null)" ]; then
+            cp -a .artifacts-in/. .
+            rm -rf .artifacts-in
+          else
+            echo "No flow artifacts were produced."
+          fi
+
+      - name: Setup Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+          cache-dependency-path: update/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r update/requirements.txt
+
+      - name: Synchronize ODKN metadata
+        run: python update/sync_odkn.py
+
+      - name: Write job summary
         env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          EXTRACT_RESULT: ${{ needs.extract.result }}
         run: |
-          git pull
-          git add -A
-          git commit -m "[ci] actualización anh saldos"
-          git push -q "https://$GH_TOKEN@github.com/sociedatos/bo-combustible.git" main
+          set -euo pipefail
+          {
+            echo "## Resumen de actualización de combustibles"
+            echo ""
+            echo "- **Resultado del job \`extract\`:** \`${EXTRACT_RESULT}\`"
+            echo ""
+            echo "### Archivos modificados"
+            CHANGED=$(git status --porcelain -uall -- data_discrete data_abastecimiento data_ypfb stations.csv knowledge)
+            if [ -n "$CHANGED" ]; then
+              echo '```text'
+              echo "$CHANGED"
+              echo '```'
+            else
+              echo "_Sin cambios detectados._"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and push changes
+        run: |
+          set -euo pipefail
+          git config user.name "sociedatosbot"
+          git config user.email "mauriforonda+socialdatos@gmail.com"
+
+          BASE_SHA=$(git rev-parse HEAD)
+          git add data_discrete data_abastecimiento data_ypfb stations.csv knowledge
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          # Keep generated knowledge/ out of the base commit so rebasing never conflicts on knowledge/
+          git reset HEAD -- knowledge
+          DATA_COMMIT=""
+          if ! git diff --cached --quiet; then
+            git commit -m "[ci] actualización combustibles y metadatos ODKN"
+            DATA_COMMIT=$(git rev-parse HEAD)
+          fi
+
+          for attempt in 1 2 3; do
+            if [ "$attempt" -gt 1 ]; then
+              if [ -n "$DATA_COMMIT" ]; then
+                git reset --hard "$DATA_COMMIT"
+              else
+                git reset --hard "$BASE_SHA"
+              fi
+              git fetch origin main
+              git rebase origin/main
+              if [ -n "$DATA_COMMIT" ]; then
+                DATA_COMMIT=$(git rev-parse HEAD)
+              else
+                BASE_SHA=$(git rev-parse HEAD)
+              fi
+              python update/sync_odkn.py
+            fi
+
+            git add knowledge
+            if ! git diff --cached --quiet; then
+              if [ -n "$DATA_COMMIT" ]; then
+                git commit --amend --no-edit
+              else
+                git commit -m "[ci] actualización combustibles y metadatos ODKN"
+              fi
+            fi
+
+            if [ -z "$DATA_COMMIT" ] && [ "$(git rev-parse HEAD)" = "$BASE_SHA" ]; then
+              echo "No remaining changes after rebase."
+              exit 0
+            fi
+
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+
+            if [ "$attempt" -eq 3 ]; then
+              echo "Failed to push after 3 attempts." >&2
+              exit 1
+            fi
+
+            echo "Push attempt ${attempt} failed; retrying after rebase..."
+            sleep $((attempt * 2))
+          done

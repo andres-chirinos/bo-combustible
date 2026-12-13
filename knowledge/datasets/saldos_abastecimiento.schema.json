@@ -1,0 +1,108 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "fecha_actualizacion",
+      "type": "datetime",
+      "description": "Marca temporal de captura del snapshot en hora local de Bolivia (America/La_Paz, UTC-4 sin sufijo de zona horaria)",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "id_eess",
+      "type": "integer",
+      "description": "Identificador único de la estación de servicio (EESS) en el sistema de saldos de la ANH",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "fecha_actualizacion_sistema",
+      "type": "datetime",
+      "description": "Marca temporal de última actualización reportada por el sistema central de la ANH (UTC-4)"
+    },
+    {
+      "name": "id_producto_abs",
+      "type": "integer",
+      "description": "Código numérico del producto ANH (0: Gasolina Especial, 1: Diésel Oil, 2: Gasolina Premium, 3: Diésel ULS)",
+      "constraints": {
+        "required": true,
+        "enum": [0, 1, 2, 3]
+      }
+    },
+    {
+      "name": "saldo_litros",
+      "type": "number",
+      "description": "Volumen disponible de combustible en tanques de la estación de servicio expresado en litros"
+    },
+    {
+      "name": "saldo_estado",
+      "type": "string",
+      "description": "Categoría cualitativa de disponibilidad reportada por la ANH",
+      "constraints": {
+        "enum": ["bajo", "medio", "alto"]
+      }
+    },
+    {
+      "name": "con_venta",
+      "type": "boolean",
+      "description": "Indica si la estación registra transacciones de venta activas en surtidor"
+    },
+    {
+      "name": "fecha_ultima_venta",
+      "type": "datetime",
+      "description": "Marca temporal de la última transacción de venta registrada en surtidor (UTC-4)"
+    },
+    {
+      "name": "despacho_en_curso",
+      "type": "boolean",
+      "description": "Indica si existe una cisterna en tránsito o en descarga hacia la estación"
+    },
+    {
+      "name": "fecha_hora_despacho",
+      "type": "datetime",
+      "description": "Fecha y hora programada o registrada para el despacho de cisterna (nullable)"
+    },
+    {
+      "name": "seguimiento_id",
+      "type": "string",
+      "description": "Identificador de rastreo logístico del despacho en curso (nullable)"
+    },
+    {
+      "name": "nombre",
+      "type": "string",
+      "description": "Razón social o nombre comercial de la estación de servicio"
+    },
+    {
+      "name": "direccion",
+      "type": "string",
+      "description": "Dirección física o referencia vial de la estación de servicio"
+    },
+    {
+      "name": "zona",
+      "type": "string",
+      "description": "Zona o barrio reportado para la estación de servicio (frecuentemente nulo en el portal)"
+    },
+    {
+      "name": "departamento_id",
+      "type": "integer",
+      "description": "Código numérico del departamento de Bolivia (1: Chuquisaca a 9: Pando, equivalente a INE DPA 01..09)",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 9
+      }
+    },
+    {
+      "name": "lat",
+      "type": "number",
+      "description": "Latitud geográfica de la estación de servicio en grados decimales WGS84"
+    },
+    {
+      "name": "lng",
+      "type": "number",
+      "description": "Longitud geográfica de la estación de servicio en grados decimales WGS84"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+distrito_id,distrito_codigo,distrito_nombre,valid_from,valid_to,notes
+4,SCZ,Santa Cruz,2026-09-30,,Distrito comercial YPFB en el departamento de Santa Cruz
+5,LPZ,Distrito Comercial La Paz,2026-09-30,,Distrito comercial YPFB en el departamento de La Paz
+6,PSZ,Zona Comercial Puerto Suarez,2026-09-30,,Zona comercial YPFB en Puerto Suárez (Santa Cruz)
+7,CAM,Zona Comercial Camiri,2026-09-30,,Zona comercial YPFB en Camiri (Santa Cruz)
+8,SJC,Zona Comercial San Jose de Chiquitos,2026-09-30,,Zona comercial YPFB en San José de Chiquitos (Santa Cruz)
+9,ORU,Oruro,2026-09-30,,Distrito comercial YPFB en el departamento de Oruro
+10,COB,Cobija,2026-09-30,,Distrito comercial YPFB en Cobija (Pando)
+11,AMZ,Amazonico,2026-09-30,,Distrito comercial Amazónico de YPFB (Riberalta / norte de Beni y Pando)
+12,GUA,Guayaramerin,2026-09-30,,Distrito comercial YPFB en Guayaramerín (Beni)
+13,TRI,Trinidad,2026-09-30,,Distrito comercial YPFB en Trinidad (Beni)
+14,TAR,Tarija,2026-09-30,,Distrito comercial YPFB en Tarija
+15,YAC,Yacuiba,2026-09-30,,Distrito comercial YPFB en Yacuiba (Tarija)
+16,VLZ,Villazon,2026-09-30,,Distrito comercial YPFB en Villazón (Potosí)
+17,BER,Bermejo,2026-09-30,,Distrito comercial YPFB en Bermejo (Tarija)
+18,VLM,Villamontes,2026-09-30,,Distrito comercial YPFB en Villa Montes (Tarija)
+19,CEN,Cochabamba,2026-09-30,,Distrito comercial Centro de YPFB en Cochabamba
+20,CHU,Chuquisaca,2026-09-30,,Distrito comercial YPFB en Chuquisaca
+22,POT,Potosi,2026-09-30,,Distrito comercial YPFB en Potosí
+23,UYU,Uyuni,2026-09-30,,Distrito comercial YPFB en Uyuni (Potosí)
+24,TUP,Tupiza,2026-09-30,,Distrito comercial YPFB en Tupiza (Potosí)
+25,MON,Monteagudo,2026-09-30,,Distrito comercial YPFB en Monteagudo (Chuquisaca)
+26,PVR,Puerto Villarroel,2026-09-30,,Distrito comercial YPFB en Puerto Villarroel (Cochabamba)

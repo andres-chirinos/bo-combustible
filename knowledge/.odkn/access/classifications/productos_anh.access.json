@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "classifications/productos_anh",
+  "resources": [
+    {
+      "id": "productos-anh-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/productos_anh.csv",
+      "contract_ref": "classifications/classification.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 65536
+    }
+  ]
+}

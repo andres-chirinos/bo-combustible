@@ -1,0 +1,59 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "id_eess_saldo",
+      "type": "integer",
+      "description": "Identificador único de estación compatible con id_eess en las series de saldos de la ANH",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "id_entidad",
+      "type": "number",
+      "description": "Código de entidad regulada asignado por la ANH (nullable; serializado históricamente como decimal flotante p. ej. 7692.0 al concatenar registros nuevos sin id_entidad en pandas)"
+    },
+    {
+      "name": "latitud",
+      "type": "number",
+      "description": "Latitud geográfica de la estación de servicio en grados decimales WGS84",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "longitud",
+      "type": "number",
+      "description": "Longitud geográfica de la estación de servicio en grados decimales WGS84",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "nombreEstacion",
+      "type": "string",
+      "description": "Nombre comercial o razón social de la estación de servicio",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "direccion",
+      "type": "string",
+      "description": "Dirección física o ubicación vial de la estación de servicio"
+    },
+    {
+      "name": "id_departamento",
+      "type": "integer",
+      "description": "Código departamental numérico (1: Chuquisaca a 9: Pando, equivalente a INE DPA 01..09)",
+      "constraints": {
+        "required": true,
+        "minimum": 1,
+        "maximum": 9
+      }
+    }
+  ],
+  "primaryKey": "id_eess_saldo"
+}

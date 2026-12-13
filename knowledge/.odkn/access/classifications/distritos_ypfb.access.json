@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.3",
+  "concept_id": "classifications/distritos_ypfb",
+  "resources": [
+    {
+      "id": "distritos-ypfb-csv",
+      "access_kind": "tabular-descriptor",
+      "distribution_ref": "classifications/distritos_ypfb.csv",
+      "contract_ref": "classifications/distritos_ypfb.schema.json",
+      "connector_id": "duckdb-tabular",
+      "max_bytes_hint": 65536
+    }
+  ]
+}

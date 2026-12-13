@@ -1,0 +1,50 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {
+      "name": "distrito_id",
+      "type": "integer",
+      "description": "Identificador numérico del distrito comercial asignado por el portal de consulta de YPFB",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "distrito_codigo",
+      "type": "string",
+      "description": "Sigla alfabética de tres letras del distrito comercial YPFB",
+      "constraints": {
+        "required": true,
+        "unique": true
+      }
+    },
+    {
+      "name": "distrito_nombre",
+      "type": "string",
+      "description": "Nombre oficial del distrito o zona comercial publicado por YPFB",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "valid_from",
+      "type": "date",
+      "description": "Fecha de inicio de vigencia en la serie observada (YYYY-MM-DD)",
+      "constraints": {
+        "required": true
+      }
+    },
+    {
+      "name": "valid_to",
+      "type": "date",
+      "description": "Fecha exclusiva de fin de vigencia; nulo si está vigente"
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "description": "Notas operativas o referencia territorial del distrito comercial"
+    }
+  ],
+  "primaryKey": "distrito_codigo"
+}
