@@ -5,10 +5,10 @@
     {
       "id": "saldos-discretos-latest-csv",
       "access_kind": "tabular-descriptor",
-      "distribution_ref": "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_discrete/202649.csv",
+      "distribution_ref": "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_discrete/202650.csv",
       "contract_ref": "datasets/saldos_discretos.schema.json",
       "connector_id": "duckdb-tabular",
-      "max_bytes_hint": 2352136
+      "max_bytes_hint": 1048576
     }
   ]
 }

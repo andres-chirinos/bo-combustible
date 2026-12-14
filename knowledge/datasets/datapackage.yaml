@@ -6,7 +6,7 @@ license: CC-BY-4.0
 resources:
   - name: saldos_abastecimiento
     title: Saldos y Monitoreo Continuo (Portal Abastecimiento ANH)
-    path: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_abastecimiento/202649.csv
+    path: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_abastecimiento/202650.csv
     format: csv
     mediatype: text/csv
     encoding: utf-8
@@ -20,7 +20,7 @@ resources:
     schema: estaciones.schema.json
   - name: saldos_discretos
     title: Saldos Cualitativos Discretos (API Móvil v2 ANH)
-    path: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_discrete/202649.csv
+    path: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_discrete/202650.csv
     format: csv
     mediatype: text/csv
     encoding: utf-8
@@ -34,21 +34,21 @@ resources:
     schema: saldos_historicos.schema.json
   - name: ypfb_despachos
     title: Despachos Efectivos de Cisternas (YPFB)
-    path: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/despachos/202649.csv
+    path: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/despachos/202650.csv
     format: csv
     mediatype: text/csv
     encoding: utf-8
     schema: ypfb_despachos.schema.json
   - name: ypfb_programacion
     title: Programación y Nominaciones de Combustible (YPFB)
-    path: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/programacion/202649.csv
+    path: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/programacion/202650.csv
     format: csv
     mediatype: text/csv
     encoding: utf-8
     schema: ypfb_programacion.schema.json
   - name: ypfb_resumen
     title: Resumen Operativo Distrital (YPFB)
-    path: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/resumen/202649.csv
+    path: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/resumen/202650.csv
     format: csv
     mediatype: text/csv
     encoding: utf-8
