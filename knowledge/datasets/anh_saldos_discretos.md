@@ -12,7 +12,7 @@ tags:
 status: stable
 generated:
   by: bo-combustible-etl/0.3
-  at: '2026-12-15T06:39:55Z'
+  at: '2026-12-16T03:02:50Z'
 sources:
 - id: anh-mobile-v2
   resource: https://vsr11vpr08m22gb.anh.gob.bo:9443/WSMobile/v2/estaciones/9ADE86E5A083423EBE50C051F4DB9778
@@ -54,8 +54,8 @@ x-odkn:
     title: Table Schema v2.0 de saldos_discretos (9 columnas)
   distributions:
   - ref: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_discrete/202650.csv
-    sha256: 4d1b3fa0a7d0e7fc780b8e4f32d393a5d1b53278a2a122a3d5364c4ccddfdbc5
-    byte_size: 213961
+    sha256: f44189bd9952c815c59983eef27e7b52c130f9515b38f9c2fd861a214f91c81d
+    byte_size: 320861
     media_type: text/csv
     format: csv
     title: Última partición semanal de saldos discretos ANH v2 (CSV)
