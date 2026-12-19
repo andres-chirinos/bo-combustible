@@ -8,7 +8,7 @@
       "distribution_ref": "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/despachos/202650.csv",
       "contract_ref": "datasets/ypfb_despachos.schema.json",
       "connector_id": "duckdb-tabular",
-      "max_bytes_hint": 1988174
+      "max_bytes_hint": 2123328
     },
     {
       "id": "ypfb-programacion-latest-csv",
@@ -16,7 +16,7 @@
       "distribution_ref": "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/programacion/202650.csv",
       "contract_ref": "datasets/ypfb_programacion.schema.json",
       "connector_id": "duckdb-tabular",
-      "max_bytes_hint": 1729862
+      "max_bytes_hint": 1730396
     },
     {
       "id": "ypfb-resumen-latest-csv",
