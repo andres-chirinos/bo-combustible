@@ -16,7 +16,7 @@
       "distribution_ref": "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/programacion/202650.csv",
       "contract_ref": "datasets/ypfb_programacion.schema.json",
       "connector_id": "duckdb-tabular",
-      "max_bytes_hint": 1730328
+      "max_bytes_hint": 1741986
     },
     {
       "id": "ypfb-resumen-latest-csv",
