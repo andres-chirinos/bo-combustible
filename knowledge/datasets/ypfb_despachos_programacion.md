@@ -15,7 +15,7 @@ tags:
 status: stable
 generated:
   by: bo-combustible-etl/0.3
-  at: '2026-12-20T21:37:19Z'
+  at: '2026-12-21T01:18:18Z'
 sources:
 - id: ypfb-consulta
   resource: https://consulta.ypfb.gob.bo/
@@ -68,19 +68,19 @@ x-odkn:
     title: Table Schema v2.0 de ypfb_resumen (9 columnas)
   distributions:
   - ref: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/despachos/202650.csv
-    sha256: 957295a98f8141701c87add57e04014a55783ee3701594fa53c7db3cf96ea349
+    sha256: 5d27dafd9936951f22d4a6af3dd319301d3b1683591bbbfeb0d59b18f91b5489
     byte_size: 1089941
     media_type: text/csv
     format: csv
     title: Última partición semanal de despachos efectivos YPFB (CSV)
   - ref: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/programacion/202650.csv
-    sha256: 602bead80eef57dfc58dc10c1a9625970bd0a7362c649210e4b6a85c51531361
+    sha256: 84eb1f71d8adbff5288e17d8ed9d6699dee6623547c6e75063814f3071d7b82b
     byte_size: 870967
     media_type: text/csv
     format: csv
     title: Última partición semanal de programación y nominaciones YPFB (CSV)
   - ref: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/resumen/202650.csv
-    sha256: 3db57c082e7dc0013aa219d66bd0fb3c9efe6f354b704b2d72ec4dbe3f70adae
+    sha256: be7b633819179072a6caa8bd8a53806098d73a57237b384dac47be26a530e391
     byte_size: 21828
     media_type: text/csv
     format: csv
