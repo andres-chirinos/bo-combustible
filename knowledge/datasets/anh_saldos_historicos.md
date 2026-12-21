@@ -13,7 +13,7 @@ tags:
 status: stable
 generated:
   by: bo-combustible-etl/0.3
-  at: '2026-12-14T09:01:34Z'
+  at: '2026-12-21T07:20:51Z'
 sources:
 - id: anh-mobile-v1
   resource: https://www.anh.gob.bo
@@ -43,7 +43,7 @@ x-odkn:
     - -10.8149
   metadata:
   - path: /datasets/datapackage.yaml
-    sha256: bf2604387dbb145e1597690715626f9decf61737883fcaa2c12fa935d8106779
+    sha256: ab0a75db139b86702e02f7895cbe48b39378e6fe85a1016caf28d15c2fff8748
     standard: datapackage/2.0
     format: yaml
     license: CC-BY-4.0
