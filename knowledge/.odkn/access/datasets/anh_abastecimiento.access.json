@@ -8,7 +8,7 @@
       "distribution_ref": "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_abastecimiento/202651.csv",
       "contract_ref": "datasets/saldos_abastecimiento.schema.json",
       "connector_id": "duckdb-tabular",
-      "max_bytes_hint": 2079146
+      "max_bytes_hint": 2598848
     },
     {
       "id": "estaciones-csv",
