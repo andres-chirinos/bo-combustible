@@ -15,7 +15,7 @@ tags:
 status: stable
 generated:
   by: bo-combustible-etl/0.3
-  at: '2026-12-21T23:38:01Z'
+  at: '2026-12-22T06:45:18Z'
 sources:
 - id: ypfb-consulta
   resource: https://consulta.ypfb.gob.bo/
@@ -37,7 +37,7 @@ x-odkn:
   coverage:
     temporal:
       start: '2026-09-30'
-      end: '2026-12-21'
+      end: '2026-12-22'
       accrual_periodicity: PT1H
     spatial_bbox:
     - -69.1235
@@ -74,14 +74,14 @@ x-odkn:
     format: csv
     title: Última partición semanal de despachos efectivos YPFB (CSV)
   - ref: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/programacion/202651.csv
-    sha256: 2061697017a600221b460f12417acccda24926b24abcbabcf4da76f37828efc3
-    byte_size: 160396
+    sha256: e97257101d56101d7ee895acada6bb901cd05fb51e20382b7494774702c11388
+    byte_size: 255532
     media_type: text/csv
     format: csv
     title: Última partición semanal de programación y nominaciones YPFB (CSV)
   - ref: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/resumen/202651.csv
-    sha256: c0e422f03de7274887011e70d41e66f5a421774b0837500fa73f22db50029e4f
-    byte_size: 3652
+    sha256: fbf4914f0f0971ed176338f32d00c3212bdc60e330dd73796a1b15ba1b16483f
+    byte_size: 6871
     media_type: text/csv
     format: csv
     title: Última partición semanal de resumen operativo distrital YPFB (CSV)
