@@ -13,7 +13,7 @@ tags:
 status: stable
 generated:
   by: bo-combustible-etl/0.3
-  at: '2026-12-23T16:40:07Z'
+  at: '2026-12-23T21:58:15Z'
 sources:
 - id: anh-portal
   resource: https://abastecimiento.prod.anh.gob.bo
@@ -61,8 +61,8 @@ x-odkn:
     title: Table Schema v2.0 de estaciones / stations.csv (7 columnas)
   distributions:
   - ref: https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_abastecimiento/202651.csv
-    sha256: cd609c36caeb09a316fb1171384f3ea72c28e3dcd83f30a09923e15a6009fab7
-    byte_size: 2338800
+    sha256: b2e3743010dd2cb03870416515cca9c4a2554835d41011a3ee71dd7ede049d5c
+    byte_size: 2598667
     media_type: text/csv
     format: csv
     title: Última partición semanal de saldos ANH Abastecimiento (CSV)
