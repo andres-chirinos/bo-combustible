@@ -8,7 +8,7 @@
       "distribution_ref": "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_discrete/202651.csv",
       "contract_ref": "datasets/saldos_discretos.schema.json",
       "connector_id": "duckdb-tabular",
-      "max_bytes_hint": 4062362
+      "max_bytes_hint": 4276158
     }
   ]
 }
