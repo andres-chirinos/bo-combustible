@@ -8,7 +8,7 @@
       "distribution_ref": "https://raw.githubusercontent.com/sociedatos/bo-combustible/main/data_ypfb/despachos/202652.csv",
       "contract_ref": "datasets/ypfb_despachos.schema.json",
       "connector_id": "duckdb-tabular",
-      "max_bytes_hint": 1119236
+      "max_bytes_hint": 1231500
     },
     {
       "id": "ypfb-programacion-latest-csv",
